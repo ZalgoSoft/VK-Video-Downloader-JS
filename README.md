@@ -13,6 +13,10 @@ Console/Userscript tool for intercepting VK video fragment URLs, rewriting range
 
 > If you play captured links in an external player, set a Firefox-compatible User-Agent containing `Gecko/20100101`.
 
+## Screenshot
+
+![screenshotv2](v2.png "screenshotv2")
+
 ## Usage
 
 Run the IIFE in the page console (or as a userscript). The panel mounts automatically:
@@ -24,6 +28,12 @@ VkLinkCatcherUI.clear();   // clear collector + UI list
 ```
 
 Panel controls: **Start**, **Stop**, **Get list** (logs to console), **Clear list**, **debug** checkbox. Drag by the title bar, resize from the corner.
+
+# Important:
+UserAgent must be set as Gecko compartible
+* as argument to stream :http-user-agent='Gecko/20100101'
+* xspf file: `<vlc:option>http-user-agent='Gecko/20100101'</vlc:option>`
+* --http-user-agent='Gecko/20100101'
 
 ---
 
@@ -95,3 +105,7 @@ Singleton on `window.VkLinkCatcherUI`. Owns the DOM panel, the toast stack, and 
 - `start()` is guarded against double invocation via `isRunning` and listener presence.
 - `m4s` fragments are filtered before modification.
 - Query rewriting is string-based — no `new URL().toString()` round-trip, so reserved characters are preserved.
+
+## Vesion 1 looks like
+
+![screenshot](screen.png "screenshot")
